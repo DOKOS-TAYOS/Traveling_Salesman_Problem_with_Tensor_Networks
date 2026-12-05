@@ -1,0 +1,36 @@
+cff-version: "1.2.0"
+message: "If you use this software, please cite the software and the associated paper."
+title: "Tensor Network TSP Solver"
+type: software
+authors:
+  - family-names: "Mata Ali"
+    given-names: "Alejandro"
+    orcid: "https://orcid.org/0009-0006-7289-8827"
+license: MIT
+repository-code: "https://github.com/DOKOS-TAYOS/Traveling_Salesman_Problem_with_Tensor_Networks"
+abstract: >-
+  Experimental tensor-network solver for the Traveling Salesman Problem with
+  an interactive Streamlit application and reproducible benchmark scripts.
+keywords:
+  - traveling-salesman-problem
+  - tensor-networks
+  - quantum-inspired-optimization
+  - reproducible-benchmarks
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2311.14344"
+    description: "Associated arXiv paper"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Mata Ali"
+      given-names: "Alejandro"
+    - family-names: "Perez Delgado"
+      given-names: "Iñigo"
+    - family-names: "Moreno Fdez. de Leceta"
+      given-names: "Aitor"
+  title: "Traveling Salesman Problem from a Tensor Networks Perspective"
+  journal: "arXiv preprint"
+  year: 2023
+  doi: "10.48550/arXiv.2311.14344"
+  url: "https://arxiv.org/abs/2311.14344"
