@@ -6,6 +6,8 @@ benchmark scripts.
 
 ![TSP Visualization](TSP_Nodes.png)
 
+[Installation](#installation-and-usage) · [Local application](#launch-the-application) · [Python API](#command-line-usage) · [Benchmarks](#algorithm-performance-and-benchmarks) · [Included results](#included-paper-results).
+
 ## Overview
 
 This project implements an experimental tensor-network solver for the Traveling
@@ -135,52 +137,88 @@ An interactive web interface makes the TSP solver easier to explore.
 
 ### Launch The Application
 
+Complete [installation](#installation-and-usage) with the application
+requirements first. From the checkout root, Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run streamlit_app.py --server.address 127.0.0.1
+```
+
+Linux/Bash:
+
 ```bash
-streamlit run streamlit_app.py
+.venv/bin/python -m streamlit run streamlit_app.py --server.address 127.0.0.1
 ```
 
-The web application opens at:
-
-```text
-http://localhost:8501
-```
+Open the local URL printed by Streamlit (normally http://localhost:8501).
+Start with a small synthetic symmetric distance matrix, inspect the route,
+cost and validation feedback, and stop the server with Ctrl+C. This is a
+functional example, not a new performance result.
 
 ## Installation And Usage
 
+The repository is frozen during manuscript review; see
+[maintenance](MAINTENANCE.md). The following instructions clarify
+reproducibility without changing the scientific implementation.
+
 ### Prerequisites
 
-```text
-Python 3.11 or higher
-```
+Use Git and Python 3.11 or higher, subject to availability of compatible
+wheels for the declared dependencies. Python 3.12 is an example environment,
+not a new validated historical lock. Choose a new checkout directory.
 
-Using a virtual environment is recommended.
+### Install from source
+
+For the application, use requirements.txt. For the solver without Streamlit,
+use requirements-use.txt instead. Do not mix the original historical
+environment with newly resolved dependencies.
 
 Windows PowerShell:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+git clone https://github.com/DOKOS-TAYOS/Traveling_Salesman_Problem_with_Tensor_Networks.git
+cd Traveling_Salesman_Problem_with_Tensor_Networks
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-Linux/macOS:
+Linux/Bash:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+git clone https://github.com/DOKOS-TAYOS/Traveling_Salesman_Problem_with_Tensor_Networks.git
+cd Traveling_Salesman_Problem_with_Tensor_Networks
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
 ```
+
+Stop on installation errors. Subsequent examples assume the checkout root.
+Save the Python API example below as a new script and run it using the
+environment's Python interpreter. For later Bash benchmark commands,
+activate the environment or replace bare python with .venv/bin/python.
 
 ### Install Benchmark Dependencies
 
-```bash
-pip install -r requirements-benchmark.txt
+Benchmarks that include the tensor-network solver need the core dependencies
+as well as the benchmark requirements. From an installed checkout:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-use.txt -r requirements-benchmark.txt
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-The `python-tsp` package is optional in the benchmark suite. If it is missing,
-the corresponding wrappers are marked as `skipped_missing_dependency`.
+```bash
+.venv/bin/python -m pip install -r requirements-use.txt -r requirements-benchmark.txt
+.venv/bin/python -m pip check
+source .venv/bin/activate
+```
+
+The python-tsp package is optional in the benchmark suite. If it is missing,
+the corresponding wrappers are marked as skipped_missing_dependency.
+For the research notebook, install Jupyter in a separate compatible
+environment and open tn_tsp_tests.ipynb. Review cells before running scaling
+experiments. Preserve the committed notebook and results.
 
 ### Command Line Usage
 
@@ -215,12 +253,12 @@ TSP/
 |-- test_functions.py             # Original test/helper functions
 |-- tn_tsp_tests.ipynb            # Jupyter notebook with examples
 |-- benchmarks/                   # Reproducible benchmark scripts
-|-- tests/                        # Pytest test suite
 |-- results/                      # Selected benchmark CSV outputs
 |-- reports/paper_figures/        # Paper-ready figures
 |-- TSP_Nodes.png                 # TSP problem visualization
 |-- TensorNetworkTSP.png          # Algorithm structure diagram
-|-- requirements.txt              # Runtime dependencies
+|-- requirements-use.txt          # Solver dependencies without Streamlit
+|-- requirements.txt              # Application dependencies
 |-- requirements-benchmark.txt    # Benchmark and test dependencies
 `-- README.md
 ```
@@ -294,11 +332,40 @@ The benchmark suite is designed to:
 These benchmarks do not claim computational advantage over specialized
 classical solvers.
 
-### Tests
+### Tests and verification
+
+The current checkout contains test_functions.py, a set of solver comparison
+helpers, but no tests/ directory even though pyproject.toml sets testpaths
+to tests. Do not interpret an empty pytest collection as a passing suite.
+
+After installing the benchmark requirements, inspect actual collection:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest --collect-only -q
+```
 
 ```bash
-pytest -q
+.venv/bin/python -m pytest --collect-only -q
 ```
+
+If no tests are collected, report that limitation. The small API example
+and exact-reference benchmark provide separate functional/numerical checks;
+they do not replace a missing regression suite. No test files or configuration
+are changed by this README correction.
+
+### Preserve historical results
+
+The commands below retain the original scientific parameters and filenames.
+Before running any of them, use a separate disposable checkout or worktree
+with copies of required input CSVs. Redirect all output paths (including
+calibration, schedule, summary and figure destinations) to a fresh directory
+outside the tracked results and reports; use the corresponding new schedule
+as input for evaluation. Never overwrite the versioned paper data.
+Keep calibration seeds 0–4 separate from evaluation seeds 5–9.
+Record the revision, environment, arguments, seeds and actual results.
+The new documentation recipes were checked statically; fresh installation,
+collection and numerical execution have not been independently repeated.
+
 
 ### Tau Calibration
 
